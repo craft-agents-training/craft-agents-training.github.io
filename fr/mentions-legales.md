@@ -4,16 +4,16 @@
 
 - Valentin Dumas, entrepreneur individuel (micro-entreprise)
 - Adresse : [À COMPLÉTER]
-- SIRET : [À COMPLÉTER]
-- Téléphone : [À COMPLÉTER]
+- SIRET : 940 553 175 00016
+- Téléphone : 06 58 09 75 02
 - Contact : [pro.valentindumas@gmail.com](mailto:pro.valentindumas@gmail.com)
 - Directeur de la publication : Valentin Dumas
 - TVA non applicable, art. 293 B du CGI
 
 ## Organisme de formation
 
-[À COMPLÉTER une fois le numéro obtenu] Déclaration d'activité enregistrée sous le numéro … auprès du préfet de
-région …. Cet enregistrement ne vaut pas agrément de l'État.
+Déclaration d'activité enregistrée sous le numéro 28760841176 auprès du préfet de région Normandie. Cet
+enregistrement ne vaut pas agrément de l'État.
 
 ## Hébergeur
 
