@@ -20,6 +20,11 @@ signature. Tarif sur devis.
 
 ## Comment ça se passe
 
+<picture>
+  <source media="(max-width: 600px)" srcset="/assets/schemas/parcours-client-etroit.png" width="500" height="720">
+  <img src="/assets/schemas/parcours-client.png" width="1000" height="304" style="height: auto;" alt="Le parcours en six étapes. Avant le démarrage : besoin, puis proposition. Pendant la formation : positionnement, formation, évaluation. À la fin : bilan.">
+</picture>
+
 1. **Analyse du besoin** : public, niveau attendu, objectifs, volume horaire, calendrier.
 2. **Proposition** : programme ajusté, validé par vous avant le démarrage.
 3. **Positionnement** : un test non noté mesure le niveau d'entrée à la première séance.

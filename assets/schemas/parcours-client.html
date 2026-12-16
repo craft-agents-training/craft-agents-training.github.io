@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  Source du schéma « Comment ça se passe » de fr/index.md (charte Ambre de l'organisme).
+  Rendu en PNG par Chrome headless, deux largeurs (frise et colonne mobile) :
+    chrome --headless --hide-scrollbars --force-device-scale-factor=2 \
+      --window-size=1000,<hauteur> --screenshot=parcours-client.png parcours-client.html
+    chrome … --window-size=500,<hauteur> --screenshot=parcours-client-etroit.png parcours-client.html
+  La hauteur de chaque rendu est celle du contenu (document.body.scrollHeight à cette largeur).
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Parcours client</title>
+<style>
+  :root {
+    --encre: #1C1A17;
+    --creme: #FFF1DC;
+    --or-sombre: #8C6510;
+    --gris: #5E5650;
+    --badge: 46px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--creme) url("papier-fibre.jpg") center / cover; }
+  body {
+    font-family: "Albert Sans", system-ui, sans-serif;
+    color: var(--encre);
+    padding: 36px 40px 40px;
+  }
+  .schema { position: relative; display: grid; grid-template-columns: 2fr 3fr 1fr; column-gap: 0; }
+  /* Fil qui relie les numéros, derrière eux. */
+  .schema::before {
+    content: ""; position: absolute; z-index: 0;
+    left: calc(var(--badge) / 2); right: calc(100% / 6 - var(--badge) / 2);
+    top: calc(38px + var(--badge) / 2);
+    border-top: 2px solid var(--or-sombre);
+  }
+  .phase h2 {
+    font-size: 15px; font-weight: 600; color: var(--or-sombre); letter-spacing: 0.01em;
+    height: 38px; padding-top: 2px;
+    border-top: 2px solid var(--or-sombre); margin-right: 18px; padding-top: 8px;
+  }
+  .phase ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .etape { position: relative; z-index: 1; padding-right: 18px; }
+  .etape svg { display: block; width: var(--badge); height: calc(var(--badge) * 1.08); }
+  .etape h3 { font-size: 20px; font-weight: 700; line-height: 1.2; margin: 14px 0 6px; }
+  .etape p { font-size: 15px; line-height: 1.4; color: var(--gris); }
+
+  /* Colonne pour les écrans étroits. */
+  @media (max-width: 600px) {
+    body { padding: 28px 24px 30px; }
+    .schema { display: block; }
+    .schema::before {
+      left: calc(var(--badge) / 2 - 1px); right: auto; top: 40px; bottom: 60px;
+      border-top: 0; border-left: 2px solid var(--or-sombre);
+    }
+    .phase + .phase { margin-top: 10px; }
+    .phase h2 {
+      position: relative; z-index: 1; border-top: 0; height: auto; margin: 0 0 12px;
+      padding: 4px 0 4px calc(var(--badge) + 16px);
+    }
+    .phase ol { display: block; }
+    .etape { display: grid; grid-template-columns: var(--badge) 1fr; column-gap: 16px; padding: 0 0 18px; }
+    .etape svg { grid-row: span 2; }
+    .etape h3 { font-size: 22px; margin: 2px 0 4px; }
+    .etape p { font-size: 17px; }
+    .phase:last-child .etape { padding-bottom: 0; }
+    .phase h2 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Cadre double doré de la charte (outillage/charte/badge-cadre-dore.svg). -->
+    <g id="cadre">
+      <rect x="1" y="1" width="98" height="106" fill="#FFF1DC"/>
+      <g fill="#9A7316"><path fill-rule="evenodd" d="M1.6,9.5 Q2.0,2.1 8.9,2.6 Q15.7,3.0 22.6,2.8 Q29.4,2.7 36.3,2.3 Q43.1,1.9 50.0,1.9 Q56.9,1.9 63.7,2.3 Q70.6,2.7 77.4,2.1 Q84.3,1.4 91.2,1.7 Q98.0,2.0 98.0,9.4 Q97.9,16.9 98.0,24.3 Q98.2,31.7 98.6,39.1 Q99.0,46.6 98.9,54.0 Q98.9,61.4 98.6,68.9 Q98.4,76.3 98.2,83.7 Q98.1,91.1 98.1,98.4 Q98.0,105.7 91.1,106.4 Q84.3,107.2 77.4,106.7 Q70.6,106.1 63.7,106.1 Q56.9,106.0 50.0,105.5 Q43.1,105.0 36.3,105.7 Q29.4,106.4 22.6,106.1 Q15.7,105.8 8.8,105.9 Q1.9,106.0 1.9,98.6 Q2.0,91.1 2.2,83.7 Q2.4,76.3 1.9,68.9 Q1.4,61.4 1.7,54.0 Q2.0,46.6 1.8,39.1 Q1.7,31.7 1.4,24.3 Q1.2,16.9 1.6,9.5 Z M9.6,16.4 Q10.0,10.2 15.7,10.4 Q21.4,10.7 27.1,10.6 Q32.9,10.6 38.6,10.0 Q44.3,9.4 50.0,9.5 Q55.7,9.5 61.4,9.7 Q67.1,9.9 72.9,10.1 Q78.6,10.3 84.2,10.1 Q89.7,10.0 90.3,16.3 Q90.9,22.6 90.7,28.9 Q90.4,35.1 90.1,41.4 Q89.9,47.7 89.5,54.0 Q89.1,60.3 89.6,66.6 Q90.1,72.9 90.2,79.1 Q90.2,85.4 90.1,91.5 Q90.0,97.7 84.3,98.1 Q78.6,98.6 72.9,98.4 Q67.1,98.2 61.4,98.3 Q55.7,98.5 50.0,98.4 Q44.3,98.2 38.6,98.0 Q32.9,97.8 27.1,98.2 Q21.4,98.7 15.6,98.4 Q9.7,98.0 10.3,91.7 Q10.9,85.4 10.7,79.1 Q10.5,72.9 10.2,66.6 Q9.8,60.3 9.9,54.0 Q9.9,47.7 9.8,41.4 Q9.7,35.1 9.4,28.9 Q9.2,22.6 9.6,16.4 Z"/><path d="M14.7,20.3 Q14.5,14.8 19.6,15.0 Q24.6,15.2 29.7,15.1 Q34.8,15.0 39.9,14.8 Q44.9,14.5 50.0,14.1 Q55.1,13.6 60.1,13.7 Q65.2,13.8 70.3,14.6 Q75.4,15.4 80.6,14.9 Q85.9,14.5 85.9,20.1 Q86.0,25.8 86.0,31.4 Q86.0,37.1 86.0,42.7 Q86.0,48.4 85.5,54.0 Q84.9,59.6 85.2,65.3 Q85.4,70.9 85.2,76.6 Q85.0,82.2 85.2,87.7 Q85.5,93.2 80.4,93.7 Q75.4,94.3 70.3,94.0 Q65.2,93.8 60.1,93.7 Q55.1,93.7 50.0,93.4 Q44.9,93.1 39.9,93.0 Q34.8,93.0 29.7,92.9 Q24.6,92.9 19.7,93.2 Q14.7,93.5 14.8,87.9 Q14.9,82.2 15.0,76.6 Q15.1,70.9 14.7,65.3 Q14.3,59.6 14.0,54.0 Q13.8,48.4 14.0,42.7 Q14.3,37.1 14.6,31.4 Q15.0,25.8 14.7,20.3 Z"/></g>
+    </g>
+  </defs>
+</svg>
+
+<div class="schema">
+  <section class="phase">
+    <h2>Avant le démarrage</h2>
+    <ol>
+      <li class="etape">
+        <svg viewBox="0 0 100 108"><use href="#cadre"/><text x="50" y="68" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">1</text></svg>
+        <h3>Besoin</h3>
+        <p>Vous décrivez votre public, vos objectifs et votre calendrier.</p>
+      </li>
+      <li class="etape">
+        <svg viewBox="0 0 100 108"><use href="#cadre"/><text x="50" y="68" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">2</text></svg>
+        <h3>Proposition</h3>
+        <p>Vous validez le programme ajusté et le devis.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="phase">
+    <h2>Pendant la formation</h2>
+    <ol>
+      <li class="etape">
+        <svg viewBox="0 0 100 108"><use href="#cadre"/><text x="50" y="68" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">3</text></svg>
+        <h3>Positionnement</h3>
+        <p>Un test non noté mesure le niveau d'entrée.</p>
+      </li>
+      <li class="etape">
+        <svg viewBox="0 0 100 108"><use href="#cadre"/><text x="50" y="68" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">4</text></svg>
+        <h3>Formation</h3>
+        <p>Les deux tiers du temps à coder, sur un cas métier réel.</p>
+      </li>
+      <li class="etape">
+        <svg viewBox="0 0 100 108"><use href="#cadre"/><text x="50" y="68" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">5</text></svg>
+        <h3>Évaluation</h3>
+        <p>Contrôles sans machine ni IA, projet et soutenance.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="phase">
+    <h2>À la fin</h2>
+    <ol>
+      <li class="etape">
+        <svg viewBox="0 0 100 108"><use href="#cadre"/><text x="50" y="68" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">6</text></svg>
+        <h3>Bilan</h3>
+        <p>Vous recevez notes, émargements et bilan de satisfaction.</p>
+      </li>
+    </ol>
+  </section>
+</div>
+</body>
+</html>
