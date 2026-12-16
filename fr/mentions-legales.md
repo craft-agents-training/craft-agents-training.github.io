@@ -3,7 +3,7 @@
 ## Éditeur
 
 - Valentin Dumas, entrepreneur individuel (micro-entreprise)
-- Adresse : [À COMPLÉTER]
+- Adresse : 450 rue du Quesney, 76480 Jumièges
 - SIRET : 940 553 175 00016
 - Téléphone : 06 58 09 75 02
 - Contact : [pro.valentindumas@gmail.com](mailto:pro.valentindumas@gmail.com)
