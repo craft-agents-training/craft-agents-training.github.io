@@ -22,7 +22,7 @@ signature. Tarif sur devis.
 
 <picture>
   <source media="(max-width: 600px)" srcset="/assets/schemas/parcours-client-etroit.png" width="500" height="720">
-  <img src="/assets/schemas/parcours-client.png" width="1000" height="304" style="height: auto;" alt="Le parcours en six étapes. Avant le démarrage : besoin, puis proposition. Pendant la formation : positionnement, formation, évaluation. À la fin : bilan.">
+  <img src="/assets/schemas/parcours-client.png" width="1000" height="304" style="display: block; height: auto; margin-bottom: 24px;" alt="Le parcours en six étapes. Avant le démarrage : besoin, puis proposition. Pendant la formation : positionnement, formation, évaluation. À la fin : bilan.">
 </picture>
 
 1. **Analyse du besoin** : public, niveau attendu, objectifs, volume horaire, calendrier.
